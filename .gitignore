@@ -31,3 +31,6 @@ sm-shop/src/main/resources/database.properties
 .DS_Store
 
 .mvnw/*.jar
+
+# Ignorar configuraciones locales con credenciales
+sm-shop/src/main/resources/profiles/local/database.properties
