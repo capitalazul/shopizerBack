@@ -1,6 +1,5 @@
 package com.salesmanager.shop.store.security.admin;
 
-import javax.inject.Inject;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,9 +21,6 @@ public class JWTAdminAuthenticationProvider extends DaoAuthenticationProvider {
 	
     @Autowired
     private UserDetailsService jwtAdminDetailsService;
-    
-    @Inject
-    private PasswordEncoder passwordEncoder;
 
 	public UserDetailsService getJwtAdminDetailsService() {
 		return jwtAdminDetailsService;
@@ -43,29 +39,26 @@ public class JWTAdminAuthenticationProvider extends DaoAuthenticationProvider {
         }
         
         String pass = credentials.toString();
-        String usr = name;
         
-        if(!passwordMatch(pass, usr)) {
+        if(!passwordMatch(pass, user.getPassword())) {
         	throw new BadCredentialsException("Username/Password does not match for " + auth.getPrincipal());
         }
-        
-        
-        /**
-         * username password auth
-         */
-
         
         return new UsernamePasswordAuthenticationToken(user, credentials, user.getAuthorities());
     }
 	
 	
-    private boolean passwordMatch(String rawPassword, String user) {
-		    return passwordEncoder.matches(rawPassword, user);
+    private boolean passwordMatch(String rawPassword, String encodedPassword) {
+		    PasswordEncoder encoder = getPasswordEncoder();
+		    if (encoder == null) {
+		        encoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+		    }
+		    return encoder.matches(rawPassword, encodedPassword);
 	}
 	
     @Override
     public boolean supports(Class<?> authentication) {
-        return true;
+        return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
     }
 
 }

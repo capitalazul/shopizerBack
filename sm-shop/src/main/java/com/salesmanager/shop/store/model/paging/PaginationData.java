@@ -115,9 +115,10 @@ public class PaginationData implements Serializable
 
     public int getTotalPages()
     {
-        
-        Integer totalPages= Integer.valueOf((int) (Math.ceil(Integer.valueOf(totalCount).doubleValue() / pageSize)));
-        return totalPages;
+        if (totalPages > 0) {
+            return totalPages;
+        }
+        return (int) (Math.ceil(Integer.valueOf(totalCount).doubleValue() / pageSize));
     }
 
 

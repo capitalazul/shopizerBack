@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.jsoup.helper.Validate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,9 +39,6 @@ import com.salesmanager.shop.utils.LabelUtils;
 
 @Service("customerFacadev1")
 public class CustomerFacadeImpl implements CustomerFacade {
-
-	@Autowired
-	private com.salesmanager.shop.store.controller.customer.facade.CustomerFacade customerFacade;
 
 	@Autowired
 	private CustomerService customerService;

@@ -3,7 +3,7 @@ package com.salesmanager.core.business.utils;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,50 +30,42 @@ public class CacheUtils {
 	private final static String KEY_DELIMITER = "_";
 	
 
-
 	public void putInCache(Object object, String keyName) throws Exception {
-
-		cache.put(keyName, object);
-		
+		if (cache != null) {
+			cache.put(keyName, object);
+		}
 	}
 	
 
 	public Object getFromCache(String keyName) throws Exception {
-
-		ValueWrapper vw = cache.get(keyName);
-		if(vw!=null) {
-			return vw.get();
+		if (cache != null) {
+			ValueWrapper vw = cache.get(keyName);
+			if(vw!=null) {
+				return vw.get();
+			}
 		}
-		
 		return null;
-		
 	}
 	
 	public List<String> getCacheKeys(MerchantStore store) throws Exception {
-		
-		  net.sf.ehcache.Cache cacheImpl = (net.sf.ehcache.Cache) cache.getNativeCache();
-		  List<String> returnKeys = new ArrayList<String>();
-		  for (Object key: cacheImpl.getKeys()) {
-		    
-			  
-				try {
-					String sKey = (String)key;
-					
-					// a key should be <storeId>_<rest of the key>
-					int delimiterPosition = sKey.indexOf(KEY_DELIMITER);
-					
-					if(delimiterPosition>0 && Character.isDigit(sKey.charAt(0))) {
-					
-						String keyRemaining = sKey.substring(delimiterPosition+1);
-						returnKeys.add(keyRemaining);
-					
+		List<String> returnKeys = new ArrayList<String>();
+		if (cache != null && cache.getNativeCache() != null) {
+			Object nativeCache = cache.getNativeCache();
+			if (nativeCache instanceof Iterable<?>) {
+				for (Object key : (Iterable<?>) nativeCache) {
+					try {
+						String sKey = String.valueOf(key);
+						int delimiterPosition = sKey.indexOf(KEY_DELIMITER);
+						if(delimiterPosition > 0 && Character.isDigit(sKey.charAt(0))) {
+							String keyRemaining = sKey.substring(delimiterPosition+1);
+							returnKeys.add(keyRemaining);
+						}
+					} catch (Exception e) {
+						LOGGER.error("key " + key + " cannot be converted to a String or parsed", e);
 					}
-
-				} catch (Exception e) {
-					LOGGER.equals("key " + key + " cannot be converted to a String or parsed");
-				}  
-		  }
-
+				}
+			}
+		}
 		return returnKeys;
 	}
 	
@@ -82,31 +74,15 @@ public class CacheUtils {
 	}
 	
 	public void removeFromCache(String keyName) throws Exception {
-		cache.evict(keyName);
+		if (cache != null) {
+			cache.evict(keyName);
+		}
 	}
 	
 	public void removeAllFromCache(MerchantStore store) throws Exception {
-		  net.sf.ehcache.Cache cacheImpl = (net.sf.ehcache.Cache) cache.getNativeCache();
-		  for (Object key: cacheImpl.getKeys()) {
-				try {
-					String sKey = (String)key;
-					
-					// a key should be <storeId>_<rest of the key>
-					int delimiterPosition = sKey.indexOf(KEY_DELIMITER);
-					
-					if(delimiterPosition>0 && Character.isDigit(sKey.charAt(0))) {
-					
-
-						cache.evict(key);
-					
-					}
-
-				} catch (Exception e) {
-					LOGGER.equals("key " + key + " cannot be converted to a String or parsed");
-				}  
-		  }
+		if (cache != null) {
+			cache.clear();
+		}
 	}
-	
-
 
 }

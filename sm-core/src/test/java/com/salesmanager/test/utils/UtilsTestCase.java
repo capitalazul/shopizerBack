@@ -6,7 +6,7 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.junit.Assert;
 import org.junit.Ignore;
@@ -36,9 +36,6 @@ public class UtilsTestCase  {
 	
 	@Inject
 	private CurrencyService currencyService;
-	
-	@Inject
-	private Encryption encryption;
 	
 	@Inject
 	private CacheUtils cache;

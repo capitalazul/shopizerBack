@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.StringTokenizer;
 import java.util.UUID;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -373,13 +373,8 @@ public class BeanStreamPayment implements PaymentModule {
 			//trnApproved=1&trnId=10003067&messageId=1&messageText=Approved&trnOrderNumber=E40089&authCode=TEST&errorType=N&errorFields=
 
 			String transactionApproved = nvp.get("TRNAPPROVED");
-			String transactionId = nvp.get("TRNID");
 			String messageId = nvp.get("MESSAGEID");
 			String messageText = (String)nvp.get("MESSAGETEXT");
-			String orderId = (String)nvp.get("TRNORDERNUMBER");
-			String authCode = (String)nvp.get("AUTHCODE");
-			String errorType = (String)nvp.get("ERRORTYPE");
-			String errorFields = (String)nvp.get("ERRORFIELDS");
 			if(!StringUtils.isBlank(orderNumber)) {
 				nvp.put("INTERNALORDERID", orderNumber);
 			}

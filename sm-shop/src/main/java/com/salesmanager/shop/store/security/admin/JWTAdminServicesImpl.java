@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
@@ -40,20 +40,13 @@ public class JWTAdminServicesImpl implements UserDetailsService{
 	private UserService userService;
 	@Inject
 	private PermissionService  permissionService;
-	@Inject
-	private GroupService   groupService;
 	
 	public final static String ROLE_PREFIX = "ROLE_";//Spring Security 4
 
 
 	private UserDetails userDetails(String userName, User user, Collection<GrantedAuthority> authorities) {
         
-		AuditSection section = null;
-		section = user.getAuditSection();
 		Date lastModified = null;
-		//if(section != null) {//does not represent password change
-		//	lastModified = section.getDateModified();
-		//}
 		
 		return new JWTUser(
         		user.getId(),

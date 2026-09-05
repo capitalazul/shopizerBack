@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -1279,8 +1279,6 @@ public class OrderFacadeImpl implements OrderFacade {
 			String submitedAmount = order.getPayment().getAmount();
 
 			BigDecimal formattedSubmittedAmount = productPriceUtils.getAmount(submitedAmount);
-
-			BigDecimal submitedAmountFormat = productPriceUtils.getAmount(submitedAmount);
 
 			BigDecimal calculatedAmount = orderTotalSummary.getTotal();
 			String strCalculatedTotal = calculatedAmount.toPlainString();

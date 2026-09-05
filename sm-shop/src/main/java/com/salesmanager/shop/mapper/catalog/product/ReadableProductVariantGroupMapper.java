@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.jsoup.helper.Validate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,14 +60,8 @@ public class ReadableProductVariantGroupMapper implements Mapper<ProductVariantG
 		Set<ProductVariant> instances = source.getProductVariants();
 		destination.setproductVariants(instances.stream().map(i -> this.instance(i, store, language)).collect(Collectors.toList()));
 		
-		//image id should be unique in the list
-		
 		Map<Long,ReadableImage> finalList = new HashMap<Long, ReadableImage>();
-		
-		List<ReadableImage> originalList = source.getImages().stream()
-				.map(i -> this.image(finalList, i, store, language))
-				.collect(Collectors.toList());
-		
+		source.getImages().forEach(i -> this.image(finalList, i, store, language));
 
 		destination.setImages(new ArrayList<ReadableImage>(finalList.values()));
 		

@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.jsoup.helper.Validate;
 import org.slf4j.Logger;
@@ -50,17 +50,12 @@ public class SearchFacadeImpl implements SearchFacade {
 	private ProductService productService;
 
 	@Inject
-	private CategoryService categoryService;
-
-	@Inject
 	private PricingService pricingService;
 
 	@Inject
 	@Qualifier("img")
 	private ImageFilePath imageUtils;
 
-	private final static String CATEGORY_FACET_NAME = "categories";
-	private final static String MANUFACTURER_FACET_NAME = "manufacturer";
 	private final static int AUTOCOMPLETE_ENTRIES_COUNT = 15;
 
 	/**

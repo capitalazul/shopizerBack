@@ -1,7 +1,7 @@
 package com.salesmanager.shop.store.security;
 
 import java.util.Collection;
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.GrantedAuthority;
@@ -23,19 +23,9 @@ import com.salesmanager.shop.store.security.user.CustomerDetails;
 @Service("customerDetailsService")
 public class CustomerServicesImpl extends AbstractCustomerServices{
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(CustomerServicesImpl.class);
-	
-
-	private CustomerService customerService;
-	private PermissionService  permissionService;
-	private GroupService   groupService;
-	
 	@Inject
 	public CustomerServicesImpl(CustomerService customerService, PermissionService permissionService, GroupService groupService) {
 		super(customerService, permissionService, groupService);
-		this.customerService = customerService;
-		this.permissionService = permissionService;
-		this.groupService = groupService;
 	}
 	
 	@Override

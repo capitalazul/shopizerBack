@@ -89,7 +89,7 @@ public class ShopApplicationConfiguration implements WebMvcConfigurer {
      **/
 
     registry
-        .addInterceptor(corsFilter())
+        .addInterceptor(shopCorsInterceptor())
         // public services cors filter
         .addPathPatterns("/services/**")
         // REST api
@@ -117,7 +117,7 @@ public class ShopApplicationConfiguration implements WebMvcConfigurer {
 	 */
 
   @Bean
-  public CorsFilter corsFilter() {
+  public CorsFilter shopCorsInterceptor() {
     return new CorsFilter();
   }
 

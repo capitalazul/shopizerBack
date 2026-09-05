@@ -1,6 +1,6 @@
 package com.salesmanager.test.shipping;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.junit.Ignore;
 
@@ -8,19 +8,12 @@ import com.salesmanager.core.model.common.Delivery;
 import com.salesmanager.core.model.reference.country.Country;
 import com.salesmanager.core.model.reference.zone.Zone;
 import com.salesmanager.core.model.shipping.ShippingOrigin;
-import com.salesmanager.core.model.shipping.ShippingQuote;
-import com.salesmanager.core.modules.integration.shipping.model.ShippingQuotePrePostProcessModule;
 
 @Ignore
 public class ShippingDistanceProcessorTest {
-	
-	@Inject
-	ShippingQuotePrePostProcessModule shippingDecisionTablePreProcessor;
 
 	@Ignore
 	public void testDistance() throws Exception {
-		
-		ShippingQuote shippingQuote = new ShippingQuote();
 		
 		Delivery delivery = new Delivery();
 		delivery.setAddress("2055 Peel Street");

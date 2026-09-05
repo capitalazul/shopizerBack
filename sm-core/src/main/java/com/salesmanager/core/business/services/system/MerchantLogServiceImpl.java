@@ -1,6 +1,6 @@
 package com.salesmanager.core.business.services.system;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,13 +20,10 @@ public class MerchantLogServiceImpl extends
 
 
 	
-	private MerchantLogRepository merchantLogRepository;
-	
 	@Inject
 	public MerchantLogServiceImpl(
 			MerchantLogRepository merchantLogRepository) {
 			super(merchantLogRepository);
-			this.merchantLogRepository = merchantLogRepository;
 	}
 
 

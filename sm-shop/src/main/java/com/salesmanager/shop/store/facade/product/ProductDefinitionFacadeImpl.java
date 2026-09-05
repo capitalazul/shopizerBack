@@ -2,7 +2,7 @@ package com.salesmanager.shop.store.facade.product;
 
 import java.util.Optional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -39,9 +39,6 @@ public class ProductDefinitionFacadeImpl implements ProductDefinitionFacade {
 	
 	@Autowired
 	private ReadableProductDefinitionMapper readableProductDefinitionMapper;
-	
-	@Autowired
-	private ProductVariantFacade productVariantFacade;
 
 	@Inject
 	@Qualifier("img")
