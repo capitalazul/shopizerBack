@@ -7,7 +7,6 @@ import java.nio.channels.Channels;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -198,7 +197,7 @@ public class GCPProductContentFileManager implements ProductAssetsManager {
         BlobId blobId = BlobId.of(bucketName, fileName.toString());
         BlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType("image/jpeg").build();
         storage.create(blobInfo, targetArray);
-        Acl acl = storage.createAcl(blobId, Acl.of(User.ofAllUsers(), Role.READER));
+        storage.createAcl(blobId, Acl.of(User.ofAllUsers(), Role.READER));
       } catch (IOException ioe) {
         throw new ServiceException(ioe);
       }

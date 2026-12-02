@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -45,8 +45,7 @@ public class Stripe3Payment implements PaymentModule {
 	@Inject
 	private ProductPriceUtils productPriceUtils;
 
-	private final static String AUTHORIZATION = "Authorization";
-	private final static String TRANSACTION = "Transaction";
+
 
 
 	@Override
@@ -544,7 +543,6 @@ public class Stripe3Payment implements PaymentModule {
 		  
 	} else if (ex instanceof InvalidRequestException) {
 		LOGGER.error("InvalidRequest error with stripe", ex.getMessage());
-		InvalidRequestException e =(InvalidRequestException)ex;
 		IntegrationException te = new IntegrationException(
 				"Can't process Stripe, missing invalid payment parameters");
 		te.setExceptionType(IntegrationException.TRANSACTION_EXCEPTION);
@@ -554,7 +552,6 @@ public class Stripe3Payment implements PaymentModule {
 		
 	} else if (ex instanceof AuthenticationException) {
 		LOGGER.error("Authentication error with stripe", ex.getMessage());
-		AuthenticationException e = (AuthenticationException)ex;
 		  // Authentication with Stripe's API failed
 		  // (maybe you changed API keys recently)
 		IntegrationException te = new IntegrationException(
@@ -576,7 +573,6 @@ public class Stripe3Payment implements PaymentModule {
 		return te;
 	} */else if (ex instanceof StripeException) {
 		LOGGER.error("Error with stripe", ex.getMessage());
-		StripeException e = (StripeException)ex;
 		  // Display a very generic error to the user, and maybe send
 		  // yourself an email
 		IntegrationException te = new IntegrationException(

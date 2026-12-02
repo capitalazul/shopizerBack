@@ -167,10 +167,7 @@ public class ReadableProductMapper implements Mapper<Product, ReadableProduct> {
 
 				for (ProductAttribute attribute : attributes) {
 					ReadableProductOption opt = null;
-					ReadableProductAttribute attr = null;
 					ReadableProductProperty property = null;
-					ReadableProductPropertyValue propertyValue = null;
-					ReadableProductAttributeValue attrValue = new ReadableProductAttributeValue();
 
 					ProductOptionValue optionValue = attribute.getProductOptionValue();
 

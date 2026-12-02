@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -101,10 +101,6 @@ public class CustomWeightBasedShippingQuote implements ShippingQuoteModule {
 		//get configuration
 		CustomShippingQuotesConfiguration customConfiguration = (CustomShippingQuotesConfiguration)this.getCustomModuleConfiguration(store);
 		
-		
-		List<CustomShippingQuotesRegion> regions = customConfiguration.getRegions();
-		
-		ShippingBasisType shippingType =  shippingConfiguration.getShippingBasisType();
 		ShippingOption shippingOption = null;
 		try {
 			

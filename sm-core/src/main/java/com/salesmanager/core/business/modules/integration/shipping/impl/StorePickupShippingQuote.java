@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.Validate;
 
@@ -42,8 +42,7 @@ public class StorePickupShippingQuote implements ShippingQuoteModule, ShippingQu
 	
 	public final static String MODULE_CODE = "storePickUp";
 
-	@Inject
-	private MerchantConfigurationService merchantConfigurationService;
+
 	
 	@Inject
 	private ProductPriceUtils productPriceUtils;
@@ -68,7 +67,7 @@ public class StorePickupShippingQuote implements ShippingQuoteModule, ShippingQu
 		} else {
 			//validate it can be parsed to BigDecimal
 			try {
-				BigDecimal price = new BigDecimal(keys.get("price"));
+				new BigDecimal(keys.get("price"));
 			} catch(Exception e) {
 				errorFields = new ArrayList<String>();
 				errorFields.add("price");

@@ -26,6 +26,7 @@ import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
@@ -65,6 +66,12 @@ public class ShopApplicationConfiguration implements WebMvcConfigurer {
   }
 
   @Override
+  @SuppressWarnings("deprecation")
+  public void configurePathMatch(PathMatchConfigurer configurer) {
+    configurer.setUseTrailingSlashMatch(true);
+  }
+
+  @Override
   public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
     converters.add(new MappingJackson2HttpMessageConverter());
   }
@@ -89,7 +96,7 @@ public class ShopApplicationConfiguration implements WebMvcConfigurer {
      **/
 
     registry
-        .addInterceptor(corsFilter())
+        .addInterceptor(shopCorsInterceptor())
         // public services cors filter
         .addPathPatterns("/services/**")
         // REST api
@@ -117,7 +124,7 @@ public class ShopApplicationConfiguration implements WebMvcConfigurer {
 	 */
 
   @Bean
-  public CorsFilter corsFilter() {
+  public CorsFilter shopCorsInterceptor() {
     return new CorsFilter();
   }
 

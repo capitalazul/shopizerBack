@@ -3,7 +3,7 @@ package com.salesmanager.core.model.catalog.marketplace;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.Embedded;
+import jakarta.persistence.Embedded;
 
 import com.salesmanager.core.model.common.audit.AuditSection;
 import com.salesmanager.core.model.common.audit.Auditable;
@@ -41,7 +41,7 @@ public class Catalog extends SalesManagerEntity<Long, Catalog> implements Audita
 
 	@Override
 	public void setAuditSection(AuditSection audit) {
-		this.auditSection = auditSection;	
+		this.auditSection = audit;	
 	}
 
 

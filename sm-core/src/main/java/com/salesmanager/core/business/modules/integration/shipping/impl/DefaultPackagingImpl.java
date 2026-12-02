@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import com.salesmanager.core.business.exception.ServiceException;
 import com.salesmanager.core.business.services.shipping.ShippingService;
@@ -68,8 +68,6 @@ public class DefaultPackagingImpl implements Packaging {
 
 		List<PackageDetails> boxes = new ArrayList<PackageDetails>();
 
-		// maximum number of boxes
-		int maxBox = 100;
 		int iterCount = 0;
 
 		List<Product> individualProducts = new ArrayList<Product>();
@@ -141,8 +139,6 @@ public class DefaultPackagingImpl implements Packaging {
 		if (iterCount == 0) {
 			return null;
 		}
-
-		int productCount = individualProducts.size();
 
 		List<PackingBox> boxesList = new ArrayList<PackingBox>();
 
@@ -249,13 +245,11 @@ public class DefaultPackagingImpl implements Packaging {
 					pbox.setWeightLeft(weightLeft);
 
 					assignedProducts.add(p);
-					productCount--;
 
 					double w = pbox.getWeight();
 					w = w + productWeight;
 					pbox.setWeight(w);
 					productAssigned = true;
-					maxBox--;
 					break;
 
 				}
@@ -276,11 +270,9 @@ public class DefaultPackagingImpl implements Packaging {
 				double weightLeft = box.getWeightLeft() - productWeight;
 				box.setWeightLeft(weightLeft);
 				assignedProducts.add(p);
-				productCount--;
 				double w = box.getWeight();
 				w = w + productWeight;
 				box.setWeight(w);
-				maxBox--;
 			}
 
 		}
@@ -299,7 +291,7 @@ public class DefaultPackagingImpl implements Packaging {
 			PackageDetails details = new PackageDetails();
 			details.setShippingHeight(height);
 			details.setShippingLength(length);
-			details.setShippingWeight(weight + box.getWeight());
+			details.setShippingWeight(weight + pb.getWeight());
 			details.setShippingWidth(width);
 			details.setItemName(store.getCode());
 			boxes.add(details);

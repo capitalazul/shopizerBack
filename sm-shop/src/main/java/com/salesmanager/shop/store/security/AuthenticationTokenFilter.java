@@ -1,15 +1,12 @@
 package com.salesmanager.shop.store.security;
 
 import java.io.IOException;
-import java.util.Enumeration;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-import javax.inject.Inject;
-import javax.servlet.FilterChain;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.inject.Inject;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -99,11 +96,6 @@ public class AuthenticationTokenFilter extends OncePerRequestFilter {
     	if(requestUrl.contains("/api/v1/private") || requestUrl.contains("/api/v2/private")) {
     		
     		//setHeader(request,response);  
-    		
-    		Enumeration<String> headers = request.getHeaderNames();
-    		//while(headers.hasMoreElements()) {
-    			//LOGGER.debug(headers.nextElement());
-    		//}
 
 	    	final String requestHeader = request.getHeader(this.tokenHeader);//token
 	    	

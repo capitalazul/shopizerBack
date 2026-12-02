@@ -1,6 +1,6 @@
 package com.salesmanager.shop.model.order.v0;
 
-import com.salesmanager.core.model.reference.currency.Currency;
+
 import com.salesmanager.shop.model.customer.ReadableBilling;
 import com.salesmanager.shop.model.customer.ReadableCustomer;
 import com.salesmanager.shop.model.customer.ReadableDelivery;
@@ -22,7 +22,6 @@ public class ReadableOrder extends OrderEntity implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private ReadableCustomer customer;
 	private List<ReadableOrderProduct> products;
-	private Currency currencyModel;
 	
 	private ReadableBilling billing;
 	private ReadableDelivery delivery;
@@ -62,12 +61,7 @@ public class ReadableOrder extends OrderEntity implements Serializable {
 		this.products = products;
 	}
 
-	//public Currency getCurrencyModel() {
-	//	return currencyModel;
-	//}
-	public void setCurrencyModel(Currency currencyModel) {
-		this.currencyModel = currencyModel;
-	}
+
 
 	public ReadableBilling getBilling() {
 		return billing;

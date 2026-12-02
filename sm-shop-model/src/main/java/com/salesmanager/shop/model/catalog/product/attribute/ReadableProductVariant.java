@@ -2,7 +2,6 @@ package com.salesmanager.shop.model.catalog.product.attribute;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 import com.salesmanager.shop.model.entity.Entity;

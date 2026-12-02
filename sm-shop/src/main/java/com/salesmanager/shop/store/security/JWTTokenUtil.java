@@ -1,11 +1,15 @@
 package com.salesmanager.shop.store.security;
 
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
+
+import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,7 +20,7 @@ import com.salesmanager.shop.utils.DateUtil;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 
 /**
  * Used for managing token based authentication for customer and user
@@ -53,6 +57,18 @@ public class JWTTokenUtil implements Serializable {
 	    @Value("${jwt.expiration}")
 	    private Long expiration;
 
+	    private SecretKey getSigningKey() {
+	        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+	        if (keyBytes.length < 64) {
+	            try {
+	                keyBytes = java.security.MessageDigest.getInstance("SHA-512").digest(keyBytes);
+	            } catch (java.security.NoSuchAlgorithmException e) {
+	                throw new IllegalStateException("SHA-512 algorithm not available", e);
+	            }
+	        }
+	        return Keys.hmacShaKeyFor(keyBytes);
+	    }
+
 	    public String getUsernameFromToken(String token) {
 	        return getClaimFromToken(token, Claims::getSubject);
 	    }
@@ -66,7 +82,11 @@ public class JWTTokenUtil implements Serializable {
 	    }
 
 	    public String getAudienceFromToken(String token) {
-	        return getClaimFromToken(token, Claims::getAudience);
+	        Set<String> audience = getClaimFromToken(token, Claims::getAudience);
+	        if (audience != null && !audience.isEmpty()) {
+	            return audience.iterator().next();
+	        }
+	        return null;
 	    }
 
 	    public <T> T getClaimFromToken(String token, Function<Claims, T> claimsResolver) {
@@ -76,20 +96,21 @@ public class JWTTokenUtil implements Serializable {
 
 	    private Claims getAllClaimsFromToken(String token) {
 	        return Jwts.parser()
-	                .setSigningKey(secret)
-	                .parseClaimsJws(token)
-	                .getBody();
+	                .verifyWith(getSigningKey())
+	                .build()
+	                .parseSignedClaims(token)
+	                .getPayload();
 	    }
 
 	    private Boolean isTokenExpired(String token) {
-	        final Date expiration = getExpirationDateFromToken(token);
-	        return expiration.before(DateUtil.getDate());
+	        final Date expirationDate = getExpirationDateFromToken(token);
+	        return expirationDate.before(DateUtil.getDate());
 	    }
 	    
 	    private Boolean isTokenExpiredWithGrace(String token) {
-	            Date expiration = getExpirationDateFromToken(token);
-	            expiration = addSeconds(expiration,GRACE_PERIOD);
-	            return expiration.before(DateUtil.getDate());
+	            Date expirationDate = getExpirationDateFromToken(token);
+	            expirationDate = addSeconds(expirationDate, GRACE_PERIOD);
+	            return expirationDate.before(DateUtil.getDate());
 	    }
 
 	    private Boolean isCreatedBeforeLastPasswordReset(Date created, Date lastPasswordReset) {
@@ -97,7 +118,7 @@ public class JWTTokenUtil implements Serializable {
 	    }
 	    
 	    private Boolean isCreatedBeforeLastPasswordResetWithGrace(Date created, Date lastPasswordReset) {
-	        return (lastPasswordReset != null && created.before(addSeconds(lastPasswordReset,GRACE_PERIOD)));
+	        return (lastPasswordReset != null && created.before(addSeconds(lastPasswordReset, GRACE_PERIOD)));
 	    }
 	    
 	    private Date addSeconds(Date date, Integer seconds) {
@@ -128,12 +149,12 @@ public class JWTTokenUtil implements Serializable {
 	        System.out.println("doGenerateToken " + createdDate);
 
 	        return Jwts.builder()
-	                .setClaims(claims)
-	                .setSubject(subject)
-	                .setAudience(audience)
-	                .setIssuedAt(createdDate)
-	                .setExpiration(expirationDate)
-	                .signWith(SignatureAlgorithm.HS512, secret)
+	                .claims(claims)
+	                .subject(subject)
+	                .audience().add(audience).and()
+	                .issuedAt(createdDate)
+	                .expiration(expirationDate)
+	                .signWith(getSigningKey(), Jwts.SIG.HS512)
 	                .compact();
 	    }
 	    
@@ -161,12 +182,12 @@ public class JWTTokenUtil implements Serializable {
 	        final Date expirationDate = calculateExpirationDate(createdDate);
 
 	        final Claims claims = getAllClaimsFromToken(token);
-	        claims.setIssuedAt(createdDate);
-	        claims.setExpiration(expirationDate);
 
 	        return Jwts.builder()
-	                .setClaims(claims)
-	                .signWith(SignatureAlgorithm.HS512, secret)
+	                .claims(claims)
+	                .issuedAt(createdDate)
+	                .expiration(expirationDate)
+	                .signWith(getSigningKey(), Jwts.SIG.HS512)
 	                .compact();
 	    }
 
@@ -174,15 +195,13 @@ public class JWTTokenUtil implements Serializable {
 	        JWTUser user = (JWTUser) userDetails;
 	        final String username = getUsernameFromToken(token);
 	        final Date created = getIssuedAtDateFromToken(token);
-	        //final Date expiration = getExpirationDateFromToken(token);
 	        
 	        boolean usernameEquals = username.equals(user.getUsername());
-	        boolean isTokenExpired = isTokenExpired(token);
+	        boolean isExpired = isTokenExpired(token);
 	        boolean isTokenCreatedBeforeLastPasswordReset = isCreatedBeforeLastPasswordReset(created, user.getLastPasswordResetDate());
 	        
 	        return (
-
-	        		usernameEquals && !isTokenExpired && !isTokenCreatedBeforeLastPasswordReset
+	        		usernameEquals && !isExpired && !isTokenCreatedBeforeLastPasswordReset
 	        );
 	    }
 

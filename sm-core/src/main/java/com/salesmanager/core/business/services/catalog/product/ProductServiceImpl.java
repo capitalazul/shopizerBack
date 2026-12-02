@@ -2,7 +2,6 @@ package com.salesmanager.core.business.services.catalog.product;
 
 
 import java.io.InputStream;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -11,7 +10,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.Validate;
 import org.slf4j.Logger;
@@ -370,38 +369,34 @@ public class ProductServiceImpl extends SalesManagerEntityServiceImpl<Long, Prod
 		
 	}
 
+	private Long findProductIdBySku(String productCode, MerchantStore merchant) throws ServiceException {
+		List<Object> products = productRepository.findBySku(productCode, merchant.getId());
+		if (products.isEmpty()) {
+			throw new ServiceException("Cannot get product with sku [" + productCode + "]");
+		}
+		return ((Number) products.get(0)).longValue();
+	}
+
 	@Override
 	public Product getBySku(String productCode, MerchantStore merchant, Language language) throws ServiceException {
 
 		try {
-			List<Object> products = productRepository.findBySku(productCode, merchant.getId());
-			if(products.isEmpty()) {
-				throw new ServiceException("Cannot get product with sku [" + productCode + "]");
-			}
-			BigInteger id = (BigInteger) products.get(0);
-			return productRepository.getById(id.longValue(), merchant, language);
+			Long id = findProductIdBySku(productCode, merchant);
+			return productRepository.getById(id, merchant, language);
 		} catch (Exception e) {
 			throw new ServiceException("Cannot get product with sku [" + productCode + "]", e);
 		}
-		
-
 
 	}
 	
 	public Product getBySku(String productCode, MerchantStore merchant) throws ServiceException {
 
 		try {
-			List<Object> products = productRepository.findBySku(productCode, merchant.getId());
-			if(products.isEmpty()) {
-				throw new ServiceException("Cannot get product with sku [" + productCode + "]");
-			}
-			BigInteger id = (BigInteger) products.get(0);
-			return this.findOne(id.longValue(), merchant);
+			Long id = findProductIdBySku(productCode, merchant);
+			return this.findOne(id, merchant);
 		} catch (Exception e) {
 			throw new ServiceException("Cannot get product with sku [" + productCode + "]", e);
 		}
-		
-
 
 	}
 

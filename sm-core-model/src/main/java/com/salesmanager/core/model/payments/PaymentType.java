@@ -14,6 +14,10 @@ public enum PaymentType {
 		paymentType = type;
 	}
 
+	public String getPaymentType() {
+		return paymentType;
+	}
+
     public static PaymentType fromString(String text) {
 		    if (text != null) {
 		      for (PaymentType b : PaymentType.values()) {

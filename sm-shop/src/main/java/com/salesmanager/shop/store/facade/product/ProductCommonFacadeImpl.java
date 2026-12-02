@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
@@ -116,10 +116,6 @@ public class ProductCommonFacadeImpl implements ProductCommonFacade {
 
 		Validate.notNull(product, "Product must not be null");
 		Validate.notNull(product.getId(), "Product id must not be null");
-
-		// get original product
-		Product productModel = productService.getById(product.getId());
-
 
 	}
 

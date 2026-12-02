@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
@@ -226,11 +226,6 @@ public class UserFacadeImpl implements UserFacade {
 	public boolean authorizedStore(String userName, String merchantStoreCode) {
 
 		try {
-
-			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-			Set<String> roles = authentication.getAuthorities().stream().map(r -> r.getAuthority())
-					.collect(Collectors.toSet());
 
 			ReadableUser readableUser = findByUserName(userName, languageService.defaultLanguage());
 

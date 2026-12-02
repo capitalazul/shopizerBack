@@ -223,8 +223,6 @@ public class ShoppingCartModelPopulator
         List<ShoppingCartAttribute> cartAttributes = shoppingCartItem.getShoppingCartAttributes();
         if ( !CollectionUtils.isEmpty( cartAttributes ) )
         {
-            Set<com.salesmanager.core.model.shoppingcart.ShoppingCartAttributeItem> newAttributes =
-                new HashSet<com.salesmanager.core.model.shoppingcart.ShoppingCartAttributeItem>();
             for ( ShoppingCartAttribute attribute : cartAttributes )
             {
                 ProductAttribute productAttribute = productAttributeService.getById( attribute.getAttributeId() );
@@ -239,12 +237,9 @@ public class ShoppingCartModelPopulator
                         attributeItem.setId( attribute.getId() );
                     }
                     item.addAttributes( attributeItem );
-                    //newAttributes.add( attributeItem );
                 }
 
             }
-            
-            //item.setAttributes( newAttributes );
         }
 
         return item;

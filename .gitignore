@@ -34,3 +34,6 @@ sm-shop/src/main/resources/database.properties
 
 # Ignorar configuraciones locales con credenciales
 sm-shop/src/main/resources/profiles/local/database.properties
+
+# Ignorar archivos locales generados por CMS / Infinispan en ejecucion
+/files/

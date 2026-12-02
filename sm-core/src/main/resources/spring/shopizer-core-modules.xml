@@ -20,7 +20,7 @@
 	<util:map id="shippingModules" map-class="java.util.HashMap"
 		key-type="java.lang.String"
 		value-type="com.salesmanager.core.business.modules.integration.shipping.model.ShippingQuoteModule">
-		<beans:entry key="canadapost" value-ref="canadapost" />
+		<!-- canadapost removed - external module not available -->
 		<beans:entry key="usps" value-ref="usps" />
 		<beans:entry key="ups" value-ref="ups" />
 		<beans:entry key="weightBased" value-ref="weightBased" />
