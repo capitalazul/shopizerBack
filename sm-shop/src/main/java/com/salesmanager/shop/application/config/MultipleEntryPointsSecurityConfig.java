@@ -1,5 +1,6 @@
 package com.salesmanager.shop.application.config;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -96,7 +97,7 @@ public class MultipleEntryPointsSecurityConfig {
 
 	@Bean(name = {"jwtCustomerAuthenticationManager", "customerAuthenticationManager"})
 	public AuthenticationManager jwtCustomerAuthenticationManager(
-			UserDetailsService jwtCustomerDetailsService,
+			@Qualifier("jwtCustomerDetailsService") UserDetailsService jwtCustomerDetailsService,
 			PasswordEncoder passwordEncoder) {
 		JWTCustomerAuthenticationProvider provider = new JWTCustomerAuthenticationProvider();
 		provider.setUserDetailsService(jwtCustomerDetailsService);

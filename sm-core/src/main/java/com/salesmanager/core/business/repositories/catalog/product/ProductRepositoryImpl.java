@@ -1144,7 +1144,6 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 		// other lefts
 		qs.append("left join fetch p.manufacturer manuf ");
 		qs.append("left join fetch manuf.descriptions manufd ");
-		qs.append("left join fetch p.type type ");
 		
 		//variants
 		qs.append("left join fetch p.variants pinst ");
@@ -1201,7 +1200,6 @@ public class ProductRepositoryImpl implements ProductRepositoryCustom {
 			// other lefts
 			qs.append("left join fetch p.manufacturer manuf ");
 			qs.append("left join fetch manuf.descriptions manufd ");
-			qs.append("left join fetch p.type type ");
 			
 			//variants
 			qs.append("left join fetch p.variants pinst ");
